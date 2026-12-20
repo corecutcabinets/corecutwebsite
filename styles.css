@@ -2039,8 +2039,7 @@ h3 {
 }
 
 .design-call-steps article,
-.contact-details-card,
-.scheduler-panel {
+.contact-details-card {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.72);
@@ -2069,43 +2068,14 @@ h3 {
 }
 
 .design-call-steps p,
-.scheduler-success p,
 .contact-details-card span {
   margin: 0;
   color: rgba(48, 41, 35, 0.7);
 }
 
-.scheduler-grid {
-  align-items: start;
-}
-
-.scheduler-panel {
-  display: grid;
-  gap: 22px;
-  padding: clamp(20px, 3vw, 30px);
-}
-
-.scheduler-panel[hidden],
-.scheduler-success[hidden] {
-  display: none;
-}
-
-/* The form sets display:grid, which overrides the [hidden] attribute. Force it
-   hidden after submit so the Calendly booking replaces the form (only the form
-   column; the branded sidebar stays visible). */
+/* The form sets display:grid, which would override the [hidden] attribute. */
 .lead-form[hidden] {
   display: none !important;
-}
-
-.calendly-shell {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-}
-
-.calendly-inline-widget {
-  width: 100%;
 }
 
 .contact-details-card {
@@ -2363,107 +2333,6 @@ h3 {
   }
 }
 
-/* Conversational (one-question-at-a-time) flow */
-.lead-form.is-chat-enabled {
-  gap: 22px;
-}
-
-.chat-hidden-submit {
-  display: none !important;
-}
-
-.chat-progress {
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(75, 46, 25, 0.1);
-  overflow: hidden;
-}
-
-.chat-progress-bar {
-  display: block;
-  width: 0;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #8a5a2c, #b3853f);
-  transition: width 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.is-chat-enabled .chat-steps {
-  display: grid;
-  /* Reserve room so short and tall questions don't jump the layout. */
-  min-height: 168px;
-  align-content: start;
-}
-
-.is-chat-enabled .chat-step {
-  grid-area: 1 / 1;
-}
-
-.is-chat-enabled .chat-step[hidden] {
-  display: none;
-}
-
-.is-chat-enabled .chat-step.is-active {
-  animation: chat-step-in 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-@keyframes chat-step-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.chat-question {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--walnut);
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 750;
-  letter-spacing: -0.01em;
-}
-
-.is-chat-enabled .chat-step input:not([type="radio"]):not([type="checkbox"]),
-.is-chat-enabled .chat-step textarea {
-  font-size: 1.05rem;
-}
-
-/* Combined card: several fields under one question */
-.chat-fields {
-  display: grid;
-  gap: 14px;
-  margin-top: 14px;
-}
-
-.chat-field {
-  display: grid;
-  gap: 6px;
-}
-
-.chat-field > span {
-  color: var(--walnut);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-/* Choice chips (radios) */
-.chat-choice {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.chat-choice .chat-question {
-  padding: 0;
-}
-
 .chat-choice-option {
   display: flex;
   align-items: center;
@@ -2510,62 +2379,6 @@ h3 {
 .chat-choice-option:has(input:focus-visible) {
   outline: 2px solid rgba(197, 160, 113, 0.85);
   outline-offset: 2px;
-}
-
-/* Navigation row */
-.chat-nav {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.chat-next {
-  margin-left: auto;
-  order: 3;
-}
-
-.chat-counter {
-  order: 2;
-  color: rgba(51, 41, 31, 0.6);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.chat-back {
-  order: 1;
-  padding: 8px 4px;
-  border: 0;
-  background: transparent;
-  color: var(--walnut);
-  font-weight: 650;
-  cursor: pointer;
-  transition:
-    color 160ms ease,
-    transform 160ms ease;
-}
-
-.chat-back:hover {
-  color: var(--coffee);
-  transform: translateX(-2px);
-}
-
-.chat-back[hidden] {
-  display: none;
-}
-
-.chat-back:focus-visible,
-.chat-next:focus-visible {
-  outline: 2px solid rgba(197, 160, 113, 0.85);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chat-progress-bar {
-    transition: none;
-  }
-  .is-chat-enabled .chat-step.is-active {
-    animation: none;
-  }
 }
 
 .service-page-hero {
@@ -3468,16 +3281,6 @@ elevenlabs-convai.chat-widget-pulse::part(button) {
 
   .design-call-steps {
     grid-template-columns: 1fr;
-  }
-
-  .scheduler-panel {
-    padding: 18px;
-  }
-
-  .calendly-inline-widget {
-    min-width: 0 !important;
-    min-height: 800px !important;
-    height: 800px !important;
   }
 
   .compare-title {
@@ -12396,5 +12199,285 @@ html.corecut-intro-pending .corecut-intro {
 @media (prefers-reduced-motion: reduce) {
   .precision-workshop-link span {
     transition: none;
+  }
+}
+
+/* === Contact form (single page) and thank-you page ======================== */
+.contact-form {
+  gap: 18px;
+}
+
+.contact-form-head h2 {
+  margin: 0 0 6px;
+  color: var(--walnut);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+}
+
+.contact-form-head p {
+  margin: 0;
+  color: rgba(51, 41, 31, 0.62);
+  font-size: 0.92rem;
+}
+
+.contact-form label > span {
+  font-size: 0.92rem;
+}
+
+.contact-form label em {
+  color: rgba(51, 41, 31, 0.55);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.contact-form ::placeholder {
+  color: rgba(51, 41, 31, 0.4);
+}
+
+.contact-choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-choice legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--walnut);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.contact-choice-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.contact-form .contact-choice .chat-choice-option {
+  display: flex;
+  padding: 13px 16px;
+}
+
+.contact-form .button {
+  min-width: 220px;
+}
+
+.contact-form .form-note,
+.contact-form .form-message {
+  margin: 0;
+}
+
+.contact-form .form-message:not(:empty) {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(197, 160, 113, 0.16);
+  color: var(--walnut);
+  font-weight: 600;
+}
+
+.contact-quick {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.contact-quick-link {
+  display: grid;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 1px solid rgba(253, 252, 250, 0.22);
+  border-radius: 12px;
+  background: rgba(253, 252, 250, 0.08);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.contact-quick-link:hover {
+  border-color: var(--tan);
+  background: rgba(253, 252, 250, 0.14);
+}
+
+.contact-quick-label {
+  color: var(--tan);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-quick-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* On phones the form comes right after the heading and call/email buttons;
+   the checklist and shop address follow below the form. */
+@media (max-width: 880px) {
+  .contact-split {
+    display: grid;
+  }
+
+  .contact-showcase {
+    display: contents;
+  }
+
+  .contact-showcase::before {
+    display: none;
+  }
+
+  .contact-showcase-body,
+  .contact-showcase-details {
+    padding: 26px 22px;
+    border-radius: var(--radius);
+    background: linear-gradient(155deg, #3a2213 0%, #4b2e19 48%, #63401e 100%);
+    box-shadow: var(--shadow);
+  }
+
+  .contact-showcase-body {
+    order: 1;
+  }
+
+  .contact-form-col {
+    order: 2;
+  }
+
+  .contact-showcase-details {
+    order: 3;
+    border-top: 0;
+  }
+
+  .contact-showcase-body .contact-trust {
+    display: none;
+  }
+
+  .contact-form .button {
+    width: 100%;
+  }
+}
+
+.thanks-section {
+  padding: clamp(56px, 8vw, 110px) 0;
+  background: linear-gradient(180deg, var(--sand), var(--cream));
+}
+
+.thanks-card {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.thanks-check {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8a5a2c, #b3853f);
+  box-shadow: 0 10px 24px rgba(111, 66, 27, 0.28);
+}
+
+.thanks-check::after {
+  content: "";
+  width: 16px;
+  height: 30px;
+  margin-top: -6px;
+  border: solid #fff;
+  border-width: 0 4px 4px 0;
+  transform: rotate(45deg);
+}
+
+.thanks-card h1 {
+  max-width: none;
+  margin: 0 0 14px;
+  color: var(--walnut);
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-wrap: balance;
+}
+
+.thanks-lede {
+  max-width: 54ch;
+  margin: 0 auto;
+  color: rgba(51, 41, 31, 0.74);
+  font-size: 1.08rem;
+}
+
+.thanks-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: thanks;
+  text-align: left;
+}
+
+.thanks-steps li {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  counter-increment: thanks;
+}
+
+.thanks-steps li::before {
+  content: "Step " counter(thanks);
+  display: block;
+  margin-bottom: 8px;
+  color: var(--coffee);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.thanks-steps strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--walnut);
+  font-size: 1.05rem;
+}
+
+.thanks-steps p {
+  margin: 0;
+  color: rgba(51, 41, 31, 0.7);
+  font-size: 0.94rem;
+}
+
+.thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.thanks-call {
+  margin: 26px 0 0;
+  color: rgba(51, 41, 31, 0.7);
+}
+
+.thanks-call a {
+  color: var(--coffee);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .thanks-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .thanks-actions .button {
+    width: 100%;
   }
 }

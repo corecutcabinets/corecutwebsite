@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://www.corecutcabinets.com/contact" />
     <link
       rel="stylesheet"
-      href="./styles.css?v=corecut-wholesale-nav-20261127-2"
+      href="./styles.css?v=corecut-contact-20261220-1"
     />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -28,7 +28,6 @@
         <a href="/">Home</a>
         <a href="/residential">Residential</a>
         <a href="/commercial">Commercial</a>
-        <a href="/wholesale-doors">Wholesale MDF Doors</a>
         <a href="/shop">Shop</a>
         <div class="nav-dropdown nav-dropdown-financing">
           <button
@@ -99,7 +98,6 @@
       <a href="/">Home</a>
       <a href="/residential">Residential</a>
       <a href="/commercial">Commercial</a>
-      <a href="/wholesale-doors">Wholesale MDF Doors</a>
       <a href="/shop">Shop</a>
       <div class="mobile-nav-group" aria-label="Financing pages">
         <button class="mobile-nav-toggle" type="button" aria-expanded="false">
@@ -138,21 +136,34 @@
 
     <main>
       <section class="lead-section quote-page-section design-call-section">
-        <div class="container design-call-flow" data-scheduler-flow>
+        <div class="container">
           <div class="contact-split">
-            <!-- Branded showcase panel. Drop a real photo in later by adding a
-                 <img class="contact-showcase-photo" ...> as the first child. -->
             <aside
               class="contact-showcase"
               aria-label="About contacting Corecut Cabinets"
             >
               <div class="contact-showcase-body">
                 <p class="eyebrow">Contact</p>
-                <h1>Starting made easy with a simple form</h1>
+                <h1>Let&rsquo;s talk about your project</h1>
                 <p class="contact-showcase-lede">
-                  Share the basics about your project, then pick a time for your
-                  initial consultation. It only takes a minute.
+                  Fill out the short form and we&rsquo;ll get back to you within
+                  one business day. Prefer to talk? Call or email us any time.
                 </p>
+                <div class="contact-quick">
+                  <a class="contact-quick-link" href="tel:+17802430645">
+                    <span class="contact-quick-label">Call us</span>
+                    <span class="contact-quick-value">780-243-0645</span>
+                  </a>
+                  <a
+                    class="contact-quick-link"
+                    href="mailto:info@corecutcabinets.com"
+                  >
+                    <span class="contact-quick-label">Email us</span>
+                    <span class="contact-quick-value"
+                      >info@corecutcabinets.com</span
+                    >
+                  </a>
+                </div>
                 <ul class="contact-trust">
                   <li>Built locally in Edmonton</li>
                   <li>Residential &amp; commercial cabinetry</li>
@@ -161,20 +172,11 @@
                 </ul>
               </div>
               <div class="contact-showcase-details">
-                <p class="contact-showcase-prefer">
-                  Prefer to talk? Call, email, or drop by.
-                </p>
+                <p class="contact-showcase-prefer">Visit our shop</p>
                 <address class="footer-contact">
-                  <a href="tel:+17802430645">780-243-0645</a>
-                  <a href="mailto:info@corecutcabinets.com"
-                    >info@corecutcabinets.com</a
-                  >
                   <span>4724/4726 76 Ave NW<br />Edmonton, AB T6B 0A5</span>
                   <span>Mon-Sat: 9AM - 5PM<br />Sunday: Closed</span>
                 </address>
-                <a class="button ghost" href="tel:+17802430645"
-                  >Call 780-243-0645</a
-                >
                 <a class="contact-financing-link" href="/financing"
                   >Explore financing options →</a
                 >
@@ -183,21 +185,17 @@
 
             <div class="contact-form-col">
               <form
-                class="lead-form scheduler-form"
-                data-scheduler-form
-                data-chat-form
+                class="lead-form contact-form"
                 action="https://formspree.io/f/xnjweogk"
                 method="post"
+                data-redirect="/thank-you"
+                data-validation-message="Please fill in the highlighted fields."
+                data-error-message="Sorry, your message didn't go through. Please try again, or call us at 780-243-0645."
               >
                 <input
                   type="hidden"
                   name="_subject"
-                  value="New Corecut Cabinets design call request"
-                />
-                <input
-                  type="hidden"
-                  name="city_area"
-                  value="Not collected in website booking form"
+                  value="New Corecut Cabinets contact request"
                 />
                 <input
                   class="honeypot-field"
@@ -208,199 +206,113 @@
                   aria-hidden="true"
                 />
 
-                <div class="chat-steps" data-chat-steps>
-                  <div class="chat-step" data-chat-step>
-                    <span class="chat-question"
-                      >First, a few quick details</span
-                    >
-                    <div class="chat-fields">
-                      <label class="chat-field">
-                        <span>Full name</span>
-                        <input
-                          type="text"
-                          name="full_name"
-                          autocomplete="name"
-                          required
-                        />
-                      </label>
-                      <label class="chat-field">
-                        <span>Email</span>
-                        <input
-                          type="email"
-                          name="email"
-                          autocomplete="email"
-                          pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
-                          title="Enter a valid email address with a domain, like name@example.com."
-                          required
-                        />
-                      </label>
-                      <label class="chat-field">
-                        <span>Phone number</span>
-                        <input
-                          type="tel"
-                          name="phone"
-                          autocomplete="tel"
-                          inputmode="tel"
-                          pattern="^(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$"
-                          title="Enter a full 10-digit phone number, like 780-123-4567."
-                          required
-                        />
-                      </label>
-                    </div>
-                  </div>
-                  <div class="chat-step" data-chat-step>
-                    <fieldset class="chat-choice" data-chat-autoadvance>
-                      <legend class="chat-question">
-                        What kind of project is it?
-                      </legend>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="project_type"
-                          value="Custom Residential"
-                          required
-                        />
-                        <span>Custom Residential</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="project_type"
-                          value="Custom Commercial"
-                        />
-                        <span>Custom Commercial</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="project_type"
-                          value="DIY Ready to Assemble"
-                        />
-                        <span>DIY Ready to Assemble</span>
-                      </label>
-                    </fieldset>
-                  </div>
-                  <div class="chat-step" data-chat-step>
-                    <fieldset class="chat-choice" data-chat-autoadvance>
-                      <legend class="chat-question">
-                        How did you hear about us?
-                      </legend>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="how_heard"
-                          value="Google Search"
-                          required
-                        />
-                        <span>Google Search</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="how_heard"
-                          value="Google Maps"
-                        />
-                        <span>Google Maps</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="how_heard"
-                          value="Instagram"
-                        />
-                        <span>Instagram</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input type="radio" name="how_heard" value="Facebook" />
-                        <span>Facebook</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="how_heard"
-                          value="Referral / Word of Mouth"
-                        />
-                        <span>Referral / Word of Mouth</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="how_heard"
-                          value="Previous Customer"
-                        />
-                        <span>Previous Customer</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input
-                          type="radio"
-                          name="how_heard"
-                          value="Sign or Vehicle"
-                        />
-                        <span>Sign or Vehicle</span>
-                      </label>
-                      <label class="chat-choice-option">
-                        <input type="radio" name="how_heard" value="Other" />
-                        <span>Other</span>
-                      </label>
-                    </fieldset>
-                  </div>
-                  <div class="chat-step" data-chat-step>
-                    <label>
-                      <span class="chat-question"
-                        >Tell us a bit about your project.</span
-                      >
-                      <textarea
-                        name="project_details"
-                        rows="5"
-                        required
-                      ></textarea>
-                    </label>
-                  </div>
+                <div class="contact-form-head">
+                  <h2>Send us a message</h2>
+                  <p>Takes about a minute. Fields marked * are required.</p>
                 </div>
 
+                <label>
+                  <span>Full name *</span>
+                  <input
+                    type="text"
+                    name="full_name"
+                    autocomplete="name"
+                    required
+                  />
+                </label>
+                <div class="lead-form-row">
+                  <label>
+                    <span>Phone *</span>
+                    <input
+                      type="tel"
+                      name="phone"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      placeholder="780-123-4567"
+                      pattern="^(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$"
+                      title="Enter a full 10-digit phone number, like 780-123-4567."
+                      required
+                    />
+                  </label>
+                  <label>
+                    <span>Email *</span>
+                    <input
+                      type="email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="name@example.com"
+                      pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                      title="Enter a valid email address with a domain, like name@example.com."
+                      required
+                    />
+                  </label>
+                </div>
+
+                <fieldset class="contact-choice">
+                  <legend>What kind of project? *</legend>
+                  <div class="contact-choice-options">
+                    <label class="chat-choice-option">
+                      <input
+                        type="radio"
+                        name="project_type"
+                        value="Custom Residential"
+                        required
+                      />
+                      <span>Home / Residential</span>
+                    </label>
+                    <label class="chat-choice-option">
+                      <input
+                        type="radio"
+                        name="project_type"
+                        value="Custom Commercial"
+                      />
+                      <span>Business / Commercial</span>
+                    </label>
+                    <label class="chat-choice-option">
+                      <input
+                        type="radio"
+                        name="project_type"
+                        value="DIY Ready to Assemble"
+                      />
+                      <span>DIY Ready to Assemble</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <label>
+                  <span>Tell us about your project *</span>
+                  <textarea
+                    name="project_details"
+                    rows="4"
+                    placeholder="e.g. Kitchen renovation, about 12 ft of cabinets, hoping to start in the spring."
+                    required
+                  ></textarea>
+                </label>
+
+                <label>
+                  <span>How did you hear about us? <em>(optional)</em></span>
+                  <select name="how_heard">
+                    <option value="">Choose one</option>
+                    <option>Google Search</option>
+                    <option>Google Maps</option>
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>Referral / Word of Mouth</option>
+                    <option>Previous Customer</option>
+                    <option>Sign or Vehicle</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+
                 <button class="button primary" type="submit">
-                  <span class="button-label">Send Project Details</span>
+                  <span class="button-label">Send Message</span>
                 </button>
                 <p class="form-note">
-                  No obligation. We usually reply within one business day. By
-                  sending, you agree to be contacted about your project.
+                  No obligation. By sending, you agree to be contacted about
+                  your project.
                 </p>
                 <p class="form-message" role="status" aria-live="polite"></p>
               </form>
-
-              <div class="scheduler-panel" data-scheduler-panel hidden>
-                <div class="scheduler-success" data-scheduler-success hidden>
-                  <p class="eyebrow">Details received</p>
-                  <h2>Choose a time for your initial consultation.</h2>
-                  <p>
-                    Your project details were sent. Pick a phone call, Google
-                    Meet, or in-person consultation time below so we can talk
-                    through the next step.
-                  </p>
-                </div>
-                <div class="calendly-shell">
-                  <!-- Standard inline scheduler widget. JavaScript updates data-url after the form submits so supported details are prefilled. -->
-                  <div
-                    class="calendly-inline-widget"
-                    data-calendly-widget
-                    data-url="https://calendly.com/corecutcabinets/30min?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;primary_color=8a5a2c"
-                    style="
-                      min-width: 320px;
-                      min-height: 800px;
-                      height: 800px;
-                      width: 100%;
-                    "
-                  ></div>
-                </div>
-                <a
-                  class="button secondary"
-                  data-scheduler-fallback
-                  href="https://calendly.com/corecutcabinets/30min?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;primary_color=8a5a2c"
-                  target="_blank"
-                  rel="noopener"
-                  >Open Scheduler in New Tab</a
-                >
-              </div>
             </div>
           </div>
         </div>
@@ -464,10 +376,6 @@
       async
       type="text/javascript"
     ></script>
-    <script
-      src="https://assets.calendly.com/assets/external/widget.js"
-      async
-    ></script>
-    <script src="./script.js?v=corecut-wholesale-nav-20261127-2"></script>
+    <script src="./script.js?v=corecut-contact-20261220-1"></script>
   </body>
 </html>

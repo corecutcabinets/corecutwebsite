@@ -15,6 +15,11 @@
       "source": "/diy",
       "destination": "/shop",
       "permanent": false
+    },
+    {
+      "source": "/wholesale-doors",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

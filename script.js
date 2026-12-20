@@ -34,14 +34,13 @@ const localPageLinks = {
   "/showrooms": "showroom.html",
   "/about": "about.html",
   "/contact": "contact.html",
-  "/wholesale-doors": "wholesale-doors.html",
+  "/thank-you": "thank-you.html",
   "/financing": "financing.html",
   "/financing/homeowners": "financing/homeowners.html",
   "/financing/businesses": "financing/businesses.html",
 };
 const phonePattern = /^1?\d{10}$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const calendlyBaseUrl = "https://calendly.com/corecutcabinets/30min";
 const pageTransitionDuration = 160;
 const aiChatButtonLabel = "Need Help?";
 const aiChatLabelRefreshDelays = [0, 60, 180, 420, 900, 1600];
@@ -477,59 +476,6 @@ if (!reduceMotionQuery.matches) {
 const getFormValue = (formData, name) => {
   const value = formData.get(name);
   return typeof value === "string" ? value.trim() : "";
-};
-
-const buildCalendlyUrl = (formData) => {
-  const url = new URL(calendlyBaseUrl);
-  const customAnswers = [
-    getFormValue(formData, "phone"),
-    getFormValue(formData, "project_type"),
-    getFormValue(formData, "how_heard"),
-    "Meeting type selected in Calendly",
-    "City / area not collected in website booking form",
-  ];
-
-  url.searchParams.set("hide_event_type_details", "1");
-  url.searchParams.set("hide_gdpr_banner", "1");
-  url.searchParams.set("primary_color", "8a5a2c");
-
-  const fullName = getFormValue(formData, "full_name");
-  const email = getFormValue(formData, "email");
-
-  if (fullName) url.searchParams.set("name", fullName);
-  if (email) url.searchParams.set("email", email);
-
-  customAnswers.forEach((answer, index) => {
-    if (answer) url.searchParams.set(`a${index + 1}`, answer);
-  });
-
-  return url.toString();
-};
-
-const renderCalendlyWidget = (widget, url, attempts = 0) => {
-  if (!(widget instanceof HTMLElement)) return;
-
-  widget.dataset.url = url;
-  widget.setAttribute("data-url", url);
-  widget.innerHTML = "";
-
-  if (
-    window.Calendly &&
-    typeof window.Calendly.initInlineWidget === "function"
-  ) {
-    window.Calendly.initInlineWidget({
-      url,
-      parentElement: widget,
-    });
-    return;
-  }
-
-  if (attempts < 12) {
-    window.setTimeout(
-      () => renderCalendlyWidget(widget, url, attempts + 1),
-      250,
-    );
-  }
 };
 
 const closeMobileSubmenus = (activeGroup) => {
@@ -1721,21 +1667,8 @@ leadForms.forEach((form) => {
     if (!(form instanceof HTMLFormElement)) return;
 
     const formMessage = form.querySelector(".form-message");
-    const schedulerFlow = form.closest("[data-scheduler-flow]");
-    const schedulerSuccess = schedulerFlow?.querySelector(
-      "[data-scheduler-success]",
-    );
-    const schedulerPanel = schedulerFlow?.querySelector(
-      "[data-scheduler-panel]",
-    );
-    const calendlyWidget = schedulerFlow?.querySelector(
-      "[data-calendly-widget]",
-    );
-    const schedulerFallback = schedulerFlow?.querySelector(
-      "[data-scheduler-fallback]",
-    );
     const honeypotInput = form.querySelector('input[name="_gotcha"]');
-    const isSchedulerForm = form.hasAttribute("data-scheduler-form");
+    const redirectTo = form.dataset.redirect;
 
     if (
       honeypotInput instanceof HTMLInputElement &&
@@ -1780,7 +1713,7 @@ leadForms.forEach((form) => {
 
     const formData = new FormData(form);
 
-    // Additive submit loading state; does not affect the Formspree/Calendly flow.
+    // Additive submit loading state while the Formspree request runs.
     const submitButton = form.querySelector('button[type="submit"]');
     if (submitButton instanceof HTMLButtonElement) {
       submitButton.classList.add("is-loading");
@@ -1793,30 +1726,6 @@ leadForms.forEach((form) => {
         submitButton.disabled = false;
         submitButton.removeAttribute("aria-busy");
       }
-    };
-
-    // Reveal the Calendly booking step. For scheduler forms this must run even if
-    // the Formspree POST fails, so an email hiccup never blocks the client from
-    // booking. The prefilled Calendly still captures all of their details.
-    const revealScheduler = () => {
-      const calendlyUrl = buildCalendlyUrl(formData);
-
-      form.hidden = true;
-      const contactAside = schedulerFlow?.querySelector("[data-contact-aside]");
-      if (contactAside) contactAside.hidden = true;
-      if (formMessage) {
-        formMessage.textContent = "";
-      }
-      if (schedulerFallback instanceof HTMLAnchorElement) {
-        schedulerFallback.href = calendlyUrl;
-      }
-      schedulerSuccess?.removeAttribute("hidden");
-      schedulerPanel?.removeAttribute("hidden");
-      renderCalendlyWidget(calendlyWidget, calendlyUrl);
-      schedulerPanel?.scrollIntoView({
-        behavior: reduceMotionQuery.matches ? "auto" : "smooth",
-        block: "start",
-      });
     };
 
     let deliveredToFormspree = false;
@@ -1834,13 +1743,24 @@ leadForms.forEach((form) => {
     }
 
     clearSubmitLoading();
-    form.reset();
 
-    if (isSchedulerForm) {
-      // Always continue to booking, whether or not Formspree accepted the POST.
-      revealScheduler();
+    // Forms with data-redirect send the visitor to a thank-you page on success.
+    // On failure the form keeps their answers so they can retry or call instead.
+    if (redirectTo && deliveredToFormspree) {
+      const analyticsEvent = form.dataset.analyticsSuccess;
+      if (analyticsEvent) window.corecutTrack?.(analyticsEvent);
+      try {
+        const firstName = getFormValue(formData, "full_name").split(/\s+/)[0];
+        if (firstName) sessionStorage.setItem("corecutLeadName", firstName);
+      } catch {
+        /* Storage can be blocked; the thank-you page works without a name. */
+      }
+      form.reset();
+      window.location.assign(redirectTo);
       return;
     }
+
+    if (deliveredToFormspree) form.reset();
 
     if (formMessage) {
       formMessage.textContent = deliveredToFormspree
@@ -1860,170 +1780,3 @@ leadForms.forEach((form) => {
   });
 });
 
-/*
- * Conversational (one-question-at-a-time) controller.
- * Progressive enhancement layered over the existing form: without JS the steps
- * and the real submit button stay visible as a normal stacked form. With JS we
- * reveal one step at a time and, on the final step, let the browser submit the
- * form natively so the existing leadForms handler (Formspree + Calendly) runs
- * unchanged. A capture-phase submit listener intercepts non-final submissions.
- */
-document.querySelectorAll("[data-chat-form]").forEach((form) => {
-  if (!(form instanceof HTMLFormElement)) return;
-
-  const stepsContainer = form.querySelector("[data-chat-steps]");
-  const steps = Array.from(form.querySelectorAll("[data-chat-step]"));
-  const realSubmit = form.querySelector('button[type="submit"]');
-  if (!stepsContainer || steps.length === 0 || !realSubmit) return;
-
-  form.classList.add("is-chat-enabled");
-
-  // Remove the original submit button from the DOM (kept only as a no-JS
-  // fallback). With no submit button present, empty required fields in the
-  // not-yet-shown steps can't block navigation via implicit submission, so we
-  // advance manually and submit natively only on the final step.
-  const originalLabelText =
-    realSubmit.querySelector(".button-label")?.textContent?.trim() ||
-    "Send details";
-  realSubmit.remove();
-
-  const progress = document.createElement("div");
-  progress.className = "chat-progress";
-  progress.setAttribute("role", "progressbar");
-  progress.setAttribute("aria-valuemin", "1");
-  progress.setAttribute("aria-valuemax", String(steps.length));
-  const progressBar = document.createElement("span");
-  progressBar.className = "chat-progress-bar";
-  progress.append(progressBar);
-
-  const nav = document.createElement("div");
-  nav.className = "chat-nav";
-  const backButton = document.createElement("button");
-  backButton.type = "button";
-  backButton.className = "chat-back";
-  backButton.textContent = "← Back";
-  const counter = document.createElement("span");
-  counter.className = "chat-counter";
-  counter.setAttribute("aria-live", "polite");
-  const nextButton = document.createElement("button");
-  nextButton.type = "button";
-  nextButton.className = "button primary chat-next";
-  const nextLabel = document.createElement("span");
-  nextLabel.className = "button-label";
-  nextButton.append(nextLabel);
-  nav.append(backButton, counter, nextButton);
-
-  stepsContainer.before(progress);
-  stepsContainer.after(nav);
-
-  let index = 0;
-  const lastIndex = steps.length - 1;
-  const isLast = () => index === lastIndex;
-
-  const stepFields = (step) =>
-    Array.from(
-      step.querySelectorAll("input:not([type=hidden]), textarea, select"),
-    );
-
-  const showStep = (target, focus = true) => {
-    index = Math.max(0, Math.min(lastIndex, target));
-
-    steps.forEach((step, position) => {
-      const active = position === index;
-      step.classList.toggle("is-active", active);
-      step.hidden = !active;
-    });
-
-    progressBar.style.width = `${((index + 1) / steps.length) * 100}%`;
-    progress.setAttribute("aria-valuenow", String(index + 1));
-    counter.textContent = `Question ${index + 1} of ${steps.length}`;
-    backButton.hidden = index === 0;
-    nextLabel.textContent = isLast() ? originalLabelText : "OK →";
-
-    if (focus) {
-      const field = stepFields(steps[index])[0];
-      window.requestAnimationFrame(() => field?.focus({ preventScroll: true }));
-    }
-  };
-
-  const validateStep = () => {
-    for (const field of stepFields(steps[index])) {
-      if (!field.checkValidity()) {
-        field.reportValidity();
-        return false;
-      }
-    }
-    return true;
-  };
-
-  // If anything got cleared (e.g. via Back), jump to the first invalid step.
-  const jumpToFirstInvalid = () => {
-    for (let position = 0; position < steps.length; position += 1) {
-      const invalid = stepFields(steps[position]).find(
-        (field) => !field.checkValidity(),
-      );
-      if (invalid) {
-        showStep(position);
-        invalid.reportValidity();
-        return true;
-      }
-    }
-    return false;
-  };
-
-  const submitFinal = () => {
-    if (jumpToFirstInvalid()) return;
-    // Become a real submit button so the existing handler's spinner targets it,
-    // then submit natively → runs the existing Formspree + Calendly handler.
-    nextButton.type = "submit";
-    form.requestSubmit();
-  };
-
-  const advance = () => {
-    if (!validateStep()) return;
-    if (isLast()) {
-      submitFinal();
-    } else {
-      showStep(index + 1);
-    }
-  };
-
-  nextButton.addEventListener("click", advance);
-  backButton.addEventListener("click", () => showStep(index - 1));
-
-  // Enter advances (except inside the textarea, where it should add a newline).
-  // On a multi-field card, Enter first hops to the next field in that card.
-  form.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" || event.target instanceof HTMLTextAreaElement)
-      return;
-    event.preventDefault();
-
-    const fields = stepFields(steps[index]);
-    const position = fields.indexOf(event.target);
-    if (position > -1 && position < fields.length - 1) {
-      if (!event.target.checkValidity()) {
-        event.target.reportValidity();
-        return;
-      }
-      fields[position + 1].focus();
-      return;
-    }
-    advance();
-  });
-
-  // Friction-free: selecting a choice moves to the next question automatically.
-  form
-    .querySelectorAll("[data-chat-autoadvance] input[type='radio']")
-    .forEach((radio) => {
-      radio.addEventListener("change", () => {
-        if (radio.checked) {
-          window.setTimeout(
-            () => advance(),
-            reduceMotionQuery.matches ? 0 : 220,
-          );
-        }
-      });
-    });
-
-  showStep(0, false);
-});

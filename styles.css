@@ -2039,8 +2039,7 @@ h3 {
 }
 
 .design-call-steps article,
-.contact-details-card,
-.scheduler-panel {
+.contact-details-card {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.72);
@@ -2069,43 +2068,14 @@ h3 {
 }
 
 .design-call-steps p,
-.scheduler-success p,
 .contact-details-card span {
   margin: 0;
   color: rgba(48, 41, 35, 0.7);
 }
 
-.scheduler-grid {
-  align-items: start;
-}
-
-.scheduler-panel {
-  display: grid;
-  gap: 22px;
-  padding: clamp(20px, 3vw, 30px);
-}
-
-.scheduler-panel[hidden],
-.scheduler-success[hidden] {
-  display: none;
-}
-
-/* The form sets display:grid, which overrides the [hidden] attribute. Force it
-   hidden after submit so the Calendly booking replaces the form (only the form
-   column; the branded sidebar stays visible). */
+/* The form sets display:grid, which would override the [hidden] attribute. */
 .lead-form[hidden] {
   display: none !important;
-}
-
-.calendly-shell {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-}
-
-.calendly-inline-widget {
-  width: 100%;
 }
 
 .contact-details-card {
@@ -2363,107 +2333,6 @@ h3 {
   }
 }
 
-/* Conversational (one-question-at-a-time) flow */
-.lead-form.is-chat-enabled {
-  gap: 22px;
-}
-
-.chat-hidden-submit {
-  display: none !important;
-}
-
-.chat-progress {
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(75, 46, 25, 0.1);
-  overflow: hidden;
-}
-
-.chat-progress-bar {
-  display: block;
-  width: 0;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #8a5a2c, #b3853f);
-  transition: width 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.is-chat-enabled .chat-steps {
-  display: grid;
-  /* Reserve room so short and tall questions don't jump the layout. */
-  min-height: 168px;
-  align-content: start;
-}
-
-.is-chat-enabled .chat-step {
-  grid-area: 1 / 1;
-}
-
-.is-chat-enabled .chat-step[hidden] {
-  display: none;
-}
-
-.is-chat-enabled .chat-step.is-active {
-  animation: chat-step-in 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-@keyframes chat-step-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.chat-question {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--walnut);
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 750;
-  letter-spacing: -0.01em;
-}
-
-.is-chat-enabled .chat-step input:not([type="radio"]):not([type="checkbox"]),
-.is-chat-enabled .chat-step textarea {
-  font-size: 1.05rem;
-}
-
-/* Combined card: several fields under one question */
-.chat-fields {
-  display: grid;
-  gap: 14px;
-  margin-top: 14px;
-}
-
-.chat-field {
-  display: grid;
-  gap: 6px;
-}
-
-.chat-field > span {
-  color: var(--walnut);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-/* Choice chips (radios) */
-.chat-choice {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.chat-choice .chat-question {
-  padding: 0;
-}
-
 .chat-choice-option {
   display: flex;
   align-items: center;
@@ -2510,62 +2379,6 @@ h3 {
 .chat-choice-option:has(input:focus-visible) {
   outline: 2px solid rgba(197, 160, 113, 0.85);
   outline-offset: 2px;
-}
-
-/* Navigation row */
-.chat-nav {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.chat-next {
-  margin-left: auto;
-  order: 3;
-}
-
-.chat-counter {
-  order: 2;
-  color: rgba(51, 41, 31, 0.6);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.chat-back {
-  order: 1;
-  padding: 8px 4px;
-  border: 0;
-  background: transparent;
-  color: var(--walnut);
-  font-weight: 650;
-  cursor: pointer;
-  transition:
-    color 160ms ease,
-    transform 160ms ease;
-}
-
-.chat-back:hover {
-  color: var(--coffee);
-  transform: translateX(-2px);
-}
-
-.chat-back[hidden] {
-  display: none;
-}
-
-.chat-back:focus-visible,
-.chat-next:focus-visible {
-  outline: 2px solid rgba(197, 160, 113, 0.85);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chat-progress-bar {
-    transition: none;
-  }
-  .is-chat-enabled .chat-step.is-active {
-    animation: none;
-  }
 }
 
 .service-page-hero {
@@ -3468,16 +3281,6 @@ elevenlabs-convai.chat-widget-pulse::part(button) {
 
   .design-call-steps {
     grid-template-columns: 1fr;
-  }
-
-  .scheduler-panel {
-    padding: 18px;
-  }
-
-  .calendly-inline-widget {
-    min-width: 0 !important;
-    min-height: 800px !important;
-    height: 800px !important;
   }
 
   .compare-title {
@@ -12399,513 +12202,282 @@ html.corecut-intro-pending .corecut-intro {
   }
 }
 
-/* ==========================================================================
-   Trade doors page (`/wholesale-doors`, `trade-*`, `profile-*`)
-   Short, scannable page for cabinet shops: hero, jump bar, three profiles,
-   finishes with paint colours, three ordering steps and a pricing form.
-   ========================================================================== */
-
-.trade-doors-hero {
-  padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 72px);
-  text-align: center;
+/* === Contact form (single page) and thank-you page ======================== */
+.contact-form {
+  gap: 18px;
 }
 
-.trade-hero-inner {
-  display: grid;
-  justify-items: center;
+.contact-form-head h2 {
+  margin: 0 0 6px;
+  color: var(--walnut);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
 }
 
-.trade-doors-hero h1 {
-  max-width: 14ch;
-  margin-bottom: 14px;
-}
-
-.trade-hero-lede {
+.contact-form-head p {
   margin: 0;
-  color: var(--ink-soft);
-  font-size: 1.1rem;
+  color: rgba(51, 41, 31, 0.62);
+  font-size: 0.92rem;
 }
 
-.trade-facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin: 28px 0;
-  padding: 0;
-  list-style: none;
+.contact-form label > span {
+  font-size: 0.92rem;
 }
 
-.trade-facts li {
-  display: grid;
-  min-width: 130px;
-  padding: 12px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-}
-
-.trade-facts strong {
-  color: var(--walnut);
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.trade-facts span {
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-  font-weight: 650;
-}
-
-/* Jump bar: sticks under the site header so every section is one tap away. */
-.trade-jump {
-  position: sticky;
-  top: 76px;
-  z-index: 15;
-  border-block: 1px solid var(--line);
-  background: rgba(253, 252, 250, 0.94);
-  backdrop-filter: blur(12px);
-}
-
-.trade-jump-inner {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  padding-block: 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.trade-jump a {
-  flex: 0 0 auto;
-  padding: 8px 14px;
-  border-radius: 999px;
-  color: var(--walnut);
-  font-size: 0.9rem;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.trade-jump a:hover {
-  background: var(--sand);
-}
-
-.trade-jump a.trade-jump-cta {
-  background: linear-gradient(135deg, #8a5a2c 0%, #b3853f 100%);
-  color: #fff;
-}
-
-#door-profiles,
-#trade-finish,
-#trade-order,
-#trade-pricing {
-  scroll-margin-top: 140px;
-}
-
-.trade-doors-hero + .trade-jump + .section,
-.trade-finish-section,
-#trade-order {
-  padding-block: clamp(48px, 6vw, 80px);
-}
-
-/* ---- Profiles ---- */
-
-.profiles-same-price {
-  margin: 6px 0 0;
-  color: var(--ink-soft);
-  font-size: 0.86rem;
+.contact-form label em {
+  color: rgba(51, 41, 31, 0.55);
+  font-style: normal;
   font-weight: 500;
 }
 
-.profiles-grid {
+.contact-form ::placeholder {
+  color: rgba(51, 41, 31, 0.4);
+}
+
+.contact-choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-choice legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--walnut);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.contact-choice-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
 }
 
-.profile-card {
+.contact-form .contact-choice .chat-choice-option {
+  display: flex;
+  padding: 13px 16px;
+}
+
+.contact-form .button {
+  min-width: 220px;
+}
+
+.contact-form .form-note,
+.contact-form .form-message {
+  margin: 0;
+}
+
+.contact-form .form-message:not(:empty) {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(197, 160, 113, 0.16);
+  color: var(--walnut);
+  font-weight: 600;
+}
+
+.contact-quick {
   display: grid;
-  align-content: start;
-  gap: 18px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--shadow-soft);
+  gap: 10px;
+  margin-top: 24px;
 }
 
-.profile-visuals {
+.contact-quick-link {
   display: grid;
-  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  padding: 16px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, #fbf8f3, var(--sand));
+  gap: 2px;
+  padding: 14px 18px;
+  border: 1px solid rgba(253, 252, 250, 0.22);
+  border-radius: 12px;
+  background: rgba(253, 252, 250, 0.08);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
 }
 
-.profile-face {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 12px 16px rgba(43, 26, 15, 0.2));
+.contact-quick-link:hover {
+  border-color: var(--tan);
+  background: rgba(253, 252, 250, 0.14);
 }
 
-.pf-frame {
-  fill: #b5a68c;
-  stroke: rgba(75, 46, 25, 0.25);
-}
-.pf-panel {
-  fill: #ab9c81;
-}
-.pf-panel--slim {
-  fill: #b0a186;
-}
-.pf-bevel-top {
-  fill: #8c7e66;
-}
-.pf-bevel-left {
-  fill: #9b8c73;
-}
-.pf-bevel-right {
-  fill: #c5b69b;
-}
-.pf-bevel-bottom {
-  fill: #cdbfa4;
-}
-.pf-wall-shadow {
-  fill: #7c6f58;
-}
-.pf-wall-light {
-  fill: #d8cbb2;
-}
-
-.profile-section {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.ps-body {
-  fill: #c9b99c;
-  stroke: var(--walnut);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.ps-ext {
-  stroke: rgba(111, 66, 27, 0.45);
-  stroke-dasharray: 3 3;
-}
-
-.ps-dim {
-  stroke: var(--coffee);
-  stroke-width: 1.4;
-}
-
-.ps-arrowhead {
-  fill: var(--coffee);
-}
-
-.ps-angle {
-  fill: none;
-  stroke: #b3853f;
-  stroke-width: 1.6;
-}
-
-.ps-label,
-.ps-caption {
-  font-family: var(--font-body);
-}
-
-.ps-label {
-  fill: var(--walnut);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.ps-label--dim {
-  fill: var(--coffee);
-}
-
-.ps-caption {
-  fill: var(--ink-soft);
-  font-size: 10px;
+.contact-quick-label {
+  color: var(--tan);
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.profile-tag {
-  color: var(--coffee);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.profile-copy h3 {
-  margin: 4px 0 6px;
-  font-size: 1.35rem;
-}
-
-.profile-copy p {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-.profile-specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 0;
-}
-
-.profile-specs div {
-  display: flex;
-  gap: 6px;
-  align-items: baseline;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--cream);
-}
-
-.profile-specs dt {
-  color: var(--ink-soft);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.profile-specs dd {
-  margin: 0;
-  color: var(--walnut);
-  font-weight: 800;
-}
-
-/* ---- Finishes ---- */
-
-.trade-finishes {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 20px;
-}
-
-.trade-finishes article {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-}
-
-.trade-finishes h3 {
-  margin: 0 0 4px;
-  font-size: 1.2rem;
-}
-
-.trade-finishes p {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-.trade-finish-chip {
-  flex: 0 0 auto;
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1px rgba(75, 46, 25, 0.16);
-}
-
-.trade-finish-chip--raw {
-  background: linear-gradient(135deg, #ccab83, #b8936a);
-}
-
-.trade-finish-chip--painted {
-  background: conic-gradient(
-    #fff 0 60deg,
-    #f1ece2 0 120deg,
-    #1f1d1b 0 180deg,
-    #8a8d8f 0 240deg,
-    #1f2f4d 0 300deg,
-    #9caf88 0 360deg
-  );
-}
-
-.trade-colours {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 14px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.trade-colours li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 650;
-}
-
-.trade-colour {
-  flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--c);
-  box-shadow: inset 0 0 0 1px rgba(75, 46, 25, 0.22);
-}
-
-/* ---- Ordering steps ---- */
-
-.trade-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  padding: 0;
-  list-style: none;
-}
-
-.trade-steps li {
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-}
-
-.trade-steps span {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-bottom: 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #8a5a2c 0%, #b3853f 100%);
-  color: #fff;
-  font-family: var(--font-display);
-  font-weight: 800;
-}
-
-.trade-steps h3 {
-  margin: 0 0 4px;
-  font-size: 1.1rem;
-}
-
-.trade-steps p {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-/* ---- Pricing form ---- */
-
-.trade-form-section {
-  background: linear-gradient(180deg, #fff, var(--sand));
-}
-
-.trade-form-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(24px, 5vw, 56px);
-  align-items: start;
-}
-
-.trade-form-copy p:not(.eyebrow) {
-  color: var(--ink-soft);
-}
-
-.trade-form-copy a {
-  color: var(--coffee);
+.contact-quick-value {
+  font-size: 1.05rem;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-/* Homepage link to this page. */
-.trade-doors-callout {
-  margin-top: 10px;
-  font-size: 0.98rem;
+/* On phones the form comes right after the heading and call/email buttons;
+   the checklist and shop address follow below the form. */
+@media (max-width: 880px) {
+  .contact-split {
+    display: grid;
+  }
+
+  .contact-showcase {
+    display: contents;
+  }
+
+  .contact-showcase::before {
+    display: none;
+  }
+
+  .contact-showcase-body,
+  .contact-showcase-details {
+    padding: 26px 22px;
+    border-radius: var(--radius);
+    background: linear-gradient(155deg, #3a2213 0%, #4b2e19 48%, #63401e 100%);
+    box-shadow: var(--shadow);
+  }
+
+  .contact-showcase-body {
+    order: 1;
+  }
+
+  .contact-form-col {
+    order: 2;
+  }
+
+  .contact-showcase-details {
+    order: 3;
+    border-top: 0;
+  }
+
+  .contact-showcase-body .contact-trust {
+    display: none;
+  }
+
+  .contact-form .button {
+    width: 100%;
+  }
 }
 
-.trade-doors-callout a {
+.thanks-section {
+  padding: clamp(56px, 8vw, 110px) 0;
+  background: linear-gradient(180deg, var(--sand), var(--cream));
+}
+
+.thanks-card {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.thanks-check {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8a5a2c, #b3853f);
+  box-shadow: 0 10px 24px rgba(111, 66, 27, 0.28);
+}
+
+.thanks-check::after {
+  content: "";
+  width: 16px;
+  height: 30px;
+  margin-top: -6px;
+  border: solid #fff;
+  border-width: 0 4px 4px 0;
+  transform: rotate(45deg);
+}
+
+.thanks-card h1 {
+  max-width: none;
+  margin: 0 0 14px;
+  color: var(--walnut);
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-wrap: balance;
+}
+
+.thanks-lede {
+  max-width: 54ch;
+  margin: 0 auto;
+  color: rgba(51, 41, 31, 0.74);
+  font-size: 1.08rem;
+}
+
+.thanks-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: thanks;
+  text-align: left;
+}
+
+.thanks-steps li {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  counter-increment: thanks;
+}
+
+.thanks-steps li::before {
+  content: "Step " counter(thanks);
+  display: block;
+  margin-bottom: 8px;
   color: var(--coffee);
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-color: rgba(197, 160, 113, 0.7);
-  text-underline-offset: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-/* ---- Responsive ---- */
-
-@media (max-width: 1100px) {
-  .profiles-grid {
-    grid-template-columns: 1fr;
-    max-width: 640px;
-    margin-inline: auto;
-  }
+.thanks-steps strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--walnut);
+  font-size: 1.05rem;
 }
 
-@media (max-width: 900px) {
-  .trade-finishes,
-  .trade-form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .trade-jump {
-    top: 74px;
-  }
-
-  .trade-jump-inner {
-    justify-content: flex-start;
-  }
+.thanks-steps p {
+  margin: 0;
+  color: rgba(51, 41, 31, 0.7);
+  font-size: 0.94rem;
 }
 
-@media (max-width: 640px) {
-  .trade-jump {
-    top: 67px;
-  }
+.thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 34px;
+}
 
-  .trade-steps {
-    grid-template-columns: 1fr;
-  }
+.thanks-call {
+  margin: 26px 0 0;
+  color: rgba(51, 41, 31, 0.7);
+}
 
-  .trade-pricing-form .lead-form-row {
+.thanks-call a {
+  color: var(--coffee);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .thanks-steps {
     grid-template-columns: 1fr;
   }
 
-  .trade-facts li {
-    min-width: 0;
-    flex: 1 1 0;
-    padding: 10px 8px;
-  }
-
-  .trade-colours {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.trade-doors-hero ~ .section {
-  padding-block: clamp(40px, 5vw, 68px);
-}
-
-/* Main menu: keep every item on one line now that it has eight entries. */
-.desktop-nav > a,
-.desktop-nav .nav-dropdown-toggle {
-  white-space: nowrap;
-}
-
-.desktop-nav {
-  gap: clamp(14px, 1.7vw, 34px);
-}
-
-@media (max-width: 1320px) {
-  .desktop-nav {
-    gap: 14px;
-    font-size: 0.88rem;
+  .thanks-actions .button {
+    width: 100%;
   }
 }

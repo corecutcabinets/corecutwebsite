@@ -35,6 +35,8 @@ const localPageLinks = {
   "/about": "about.html",
   "/contact": "contact.html",
   "/thank-you": "thank-you.html",
+  "/careers": "careers.html",
+  "/application-received": "application-received.html",
   "/financing": "financing.html",
   "/financing/homeowners": "financing/homeowners.html",
   "/financing/businesses": "financing/businesses.html",
@@ -1780,3 +1782,17 @@ leadForms.forEach((form) => {
   });
 });
 
+
+// Careers: "Apply for this role" pre-selects that position in the application form.
+document.querySelectorAll("[data-apply-position]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const position = link.getAttribute("data-apply-position");
+    document
+      .querySelectorAll('input[name="position"]')
+      .forEach((input) => {
+        if (input instanceof HTMLInputElement && input.value === position) {
+          input.checked = true;
+        }
+      });
+  });
+});
